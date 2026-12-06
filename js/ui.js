@@ -274,6 +274,12 @@ const UI = {
       sig: 'gd:' + canReplant + s.prestiges,
       build: body => {
         body.innerHTML = `
+          <div class="section"><h3>💬 Feedback</h3>
+            <div class="btns"><button id="b-feedback" class="big-btn">💬 Send feedback</button></div>
+            <div class="btns"><button id="b-copystats">Copy my playtest stats</button></div>
+            <p class="hint">Feedback opens the game's GitHub page with your stats already filled in. You'll need a free GitHub account. No account? Copy your stats and text them instead.</p>
+            <p class="hint" id="copy-note"></p>
+          </div>
           <div class="section"><h3>🌰 Replant</h3>
             <p class="hint">Start the garden over: Luck, upgrades, critters and meadows reset. You earn <b>Seeds</b>: each gives +10% Luck and +2% rarity forever. Your Clover Book and achievements are kept.</p>
             <div class="row"><span>Seeds owned</span><b id="g-seeds"></b></div>
@@ -296,6 +302,8 @@ const UI = {
         sfx.oninput = () => { s.settings.sfx = +sfx.value; SFX.apply(); };
         amb.oninput = () => { s.settings.ambient = +amb.value; SFX.apply(); };
         mo.onchange = () => { s.settings.motion = mo.checked; };
+        $('#b-feedback').onclick = () => { Game.save(); openExternal(feedbackLink(playtestReport())); };
+        $('#b-copystats').onclick = () => copyText(playtestReport(), $('#copy-note'));
         $('#b-save').onclick = () => { Game.save(); this.toast('Saved!'); };
         $('#b-export').onclick = () => this.modal('Export save', `<p class="hint">Copy this text somewhere safe.</p><textarea readonly>${Game.exportSave()}</textarea>`, [{ label: 'Close' }]);
         $('#b-import').onclick = () => this.modal('Import save', `<p class="hint">Paste a save string. This replaces your current progress.</p><textarea id="imp"></textarea>`,

@@ -1,11 +1,14 @@
 package com.luckypatch.game;
 
 import android.app.Activity;
+import android.content.Intent;
+import android.net.Uri;
 import android.graphics.Color;
 import android.os.Bundle;
 import android.view.View;
 import android.view.WindowInsets;
 import android.view.WindowInsetsController;
+import android.webkit.JavascriptInterface;
 import android.webkit.WebResourceRequest;
 import android.webkit.WebResourceResponse;
 import android.webkit.WebSettings;
@@ -43,14 +46,37 @@ public class MainActivity extends Activity {
         s.setTextZoom(100);                           // ignore system font scaling for the game UI
         s.setCacheMode(WebSettings.LOAD_NO_CACHE);    // always ask for the newest files
         web.setWebViewClient(new LiveOrBundledClient());
+        web.addJavascriptInterface(new AppBridge(), "AndroidApp");
         web.setOverScrollMode(View.OVER_SCROLL_NEVER);
         setContentView(web);
         hideSystemBars();
         web.loadUrl(GAME_URL);
     }
 
+    /** Lets the game open web pages (like the feedback form) in the phone's browser. */
+    private class AppBridge {
+        @JavascriptInterface
+        public void openExternal(String url) {
+            if (url != null && url.startsWith("https://")) openInBrowser(Uri.parse(url));
+        }
+    }
+
+    private void openInBrowser(Uri uri) {
+        try {
+            startActivity(new Intent(Intent.ACTION_VIEW, uri));
+        } catch (Exception ignored) { /* no browser installed */ }
+    }
+
     /** Fetches game files from the web; falls back to the bundled copy when offline. */
     private class LiveOrBundledClient extends WebViewClient {
+        // Any link that leaves the game opens in the phone's browser instead.
+        @Override
+        public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest req) {
+            if (req.getUrl().toString().startsWith(GAME_URL)) return false;
+            openInBrowser(req.getUrl());
+            return true;
+        }
+
         @Override
         public WebResourceResponse shouldInterceptRequest(WebView view, WebResourceRequest req) {
             String url = req.getUrl().toString();

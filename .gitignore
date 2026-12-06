@@ -1,0 +1,9 @@
+# build output (rebuilt on every build)
+android/build/
+android/app/build/
+android/.gradle/
+*.apk
+
+# machine-specific settings
+android/local.properties
+.claude/

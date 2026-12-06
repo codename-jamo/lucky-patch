@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#1e3318">
+  <title>Lucky Patch</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <canvas id="game"></canvas>
+
+  <!-- top-left: currency -->
+  <div id="hud" class="glass">
+    <div class="luck-row"><span class="clover-ic">🍀</span><span id="luck">0</span></div>
+    <div id="mult" class="sub"></div>
+    <div id="rate" class="sub"></div>
+  </div>
+
+  <!-- top-centre: meadow + streak -->
+  <div id="top-center">
+    <div id="meadow-name" class="pill glass"></div>
+    <div id="streak" class="pill glass"><span id="streak-text"></span><div class="bar"><div id="streak-bar"></div></div></div>
+  </div>
+
+  <div id="toasts"></div>
+  <div id="banner"></div>
+
+  <!-- right: tabbed panel -->
+  <div id="panel" class="glass">
+    <button id="panel-toggle" title="Hide/show panel">⟩</button>
+    <div id="tabs">
+      <button data-tab="shop" class="active" title="Upgrades">🛒<span>Shop</span></button>
+      <button data-tab="critters" title="Critters">🐞<span>Critters</span></button>
+      <button data-tab="meadows" title="Meadows">🗺️<span>Meadows</span></button>
+      <button data-tab="book" title="Clover Book">📖<span>Book</span></button>
+      <button data-tab="awards" title="Achievements">🏆<span>Awards</span></button>
+      <button data-tab="garden" title="Garden">🌰<span>Garden</span></button>
+    </div>
+    <div id="tab-body"></div>
+  </div>
+
+  <!-- bottom: tools -->
+  <div id="actions">
+    <button id="sense-btn" class="tool glass" title="Clover Sense (Space)"><span>✨</span><small>Space</small></button>
+    <button id="lens-btn" class="tool glass" title="Magnifier (M)"><span>🔍</span><small>M</small></button>
+    <button id="zout" class="tool glass small" title="Zoom out (Q / -)">−</button>
+    <button id="zin" class="tool glass small" title="Zoom in (E / +)">+</button>
+  </div>
+
+  <canvas id="minimap" class="glass" title="Click to move the camera"></canvas>
+
+  <div id="modal"></div>
+
+  <div id="title">
+    <div class="title-inner">
+      <img id="title-clover" alt="">
+      <h1>Lucky Patch</h1>
+      <p class="tag">A cozy incremental about finding four-leaf clovers.</p>
+      <button id="play-btn" class="big-btn">Start hunting</button>
+      <div class="controls desk">
+        <div><b>Click</b> pick a clover</div>
+        <div><b>Drag / WASD</b> look around</div>
+        <div><b>Scroll / Q E</b> zoom</div>
+      </div>
+      <div class="controls touch-only">
+        <div><b>Tap</b> pick a clover</div>
+        <div><b>Drag</b> look around</div>
+        <div><b>Pinch</b> zoom</div>
+      </div>
+      <div id="version"></div>
+    </div>
+  </div>
+
+  <script src="js/util.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/sprites.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/field.js"></script>
+  <script src="js/critters.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/game.js"></script>
+</body>
+</html>

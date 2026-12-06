@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A four-leaf clover, drawn as one heart-shaped leaf rotated four times. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- stem -->
+    <path
+        android:pathData="M54,54 Q58,68 68,80"
+        android:strokeColor="#3F7A25"
+        android:strokeWidth="3.2"
+        android:strokeLineCap="round"
+        android:fillColor="#00000000" />
+
+    <group android:pivotX="54" android:pivotY="54" android:rotation="45">
+        <group android:pivotX="54" android:pivotY="54" android:rotation="0">
+            <path android:fillColor="#8BE05F" android:strokeColor="#3F7A25" android:strokeWidth="1.2"
+                android:pathData="M54,54 C47,50 39,42 41,35 C43,29 50,28 54,34 C58,28 65,29 67,35 C69,42 61,50 54,54 Z" />
+        </group>
+        <group android:pivotX="54" android:pivotY="54" android:rotation="90">
+            <path android:fillColor="#7BD150" android:strokeColor="#3F7A25" android:strokeWidth="1.2"
+                android:pathData="M54,54 C47,50 39,42 41,35 C43,29 50,28 54,34 C58,28 65,29 67,35 C69,42 61,50 54,54 Z" />
+        </group>
+        <group android:pivotX="54" android:pivotY="54" android:rotation="180">
+            <path android:fillColor="#8BE05F" android:strokeColor="#3F7A25" android:strokeWidth="1.2"
+                android:pathData="M54,54 C47,50 39,42 41,35 C43,29 50,28 54,34 C58,28 65,29 67,35 C69,42 61,50 54,54 Z" />
+        </group>
+        <group android:pivotX="54" android:pivotY="54" android:rotation="270">
+            <path android:fillColor="#7BD150" android:strokeColor="#3F7A25" android:strokeWidth="1.2"
+                android:pathData="M54,54 C47,50 39,42 41,35 C43,29 50,28 54,34 C58,28 65,29 67,35 C69,42 61,50 54,54 Z" />
+        </group>
+    </group>
+</vector>

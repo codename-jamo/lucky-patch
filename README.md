@@ -28,6 +28,7 @@ Double-click **index.html**. It opens in your browser, and nothing needs to be i
 ## Testers (always-live version)
 - **Android app:** https://github.com/codename-jamo/lucky-patch/releases/latest/download/LuckyPatch.apk. Install it once. Every time the app opens it loads the newest game, and with no internet it uses its built-in copy.
 - **Any phone or computer, no install:** https://codename-jamo.github.io/lucky-patch/
+- **Feedback:** testers press Garden → 💬 Send feedback. It opens a new issue on the GitHub page with their stats filled in, and all the reports are at https://github.com/codename-jamo/lucky-patch/issues. "Copy my playtest stats" is there for testers without a GitHub account.
 - **Publishing an update:** change the game, bump `GAME_VERSION` in `js/data.js`, then commit and push to GitHub. It goes live in about a minute, and the version shows on the title screen.
 - You only need to build and upload a new app file if something in `android/` changes, such as the app name, the icon or permissions.
 

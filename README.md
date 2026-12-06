@@ -25,6 +25,12 @@ Double-click **index.html**. It opens in your browser, and nothing needs to be i
 | `js/ui.js` + `css/style.css` | The panels, tabs and pop-ups. |
 | `js/audio.js` | Synthesized sound effects and ambience. |
 
+## Testers (always-live version)
+- **Android app:** https://github.com/codename-jamo/lucky-patch/releases/latest/download/LuckyPatch.apk. Install it once. Every time the app opens it loads the newest game, and with no internet it uses its built-in copy.
+- **Any phone or computer, no install:** https://codename-jamo.github.io/lucky-patch/
+- **Publishing an update:** change the game, bump `GAME_VERSION` in `js/data.js`, then commit and push to GitHub. It goes live in about a minute, and the version shows on the title screen.
+- You only need to build and upload a new app file if something in `android/` changes, such as the app name, the icon or permissions.
+
 ## Android app
 - Double-click **Build Android App.bat**. It builds `LuckyPatch.apk` from the current game files. If the emulator or your phone is connected, it also installs and opens the app.
 - **Putting it on your phone:** turn on *Developer options → USB debugging* on the phone, plug it in by USB, and run the .bat. Alternatively, copy `LuckyPatch.apk` to the phone and open it, allowing "install unknown apps" when asked.

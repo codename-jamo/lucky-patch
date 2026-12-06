@@ -1,3 +1,10 @@
 plugins {
     id 'com.android.application' version '8.13.2' apply false
 }
+
+// Build output goes outside OneDrive: OneDrive locks files while it syncs them,
+// which breaks builds (and there's no point syncing build output anyway).
+def localBuildRoot = file("${System.getenv('LOCALAPPDATA') ?: rootDir.toString() + '/.build'}/LuckyPatchBuild")
+allprojects {
+    layout.buildDirectory = new File(localBuildRoot, project.name)
+}

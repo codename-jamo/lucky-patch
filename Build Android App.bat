@@ -19,7 +19,7 @@ if errorlevel 1 (
   exit /b 1
 )
 
-copy /y "app\build\outputs\apk\debug\app-debug.apk" "%~dp0LuckyPatch.apk" >nul
+copy /y "%LOCALAPPDATA%\LuckyPatchBuild\app\outputs\apk\debug\app-debug.apk" "%~dp0LuckyPatch.apk" >nul
 echo Built: LuckyPatch.apk
 
 set "ADB=%LOCALAPPDATA%\Android\Sdk\platform-tools\adb.exe"

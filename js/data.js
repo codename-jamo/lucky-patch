@@ -1,6 +1,6 @@
 // Shown on the title screen so testers can say which build they played.
 // Bump this every time an update is published.
-const GAME_VERSION = '0.2 · Dec 6';
+const GAME_VERSION = '0.2.1 · Dec 6';
 
 // ============================================================
 //  GAME DATA — all the tunable numbers live here.
